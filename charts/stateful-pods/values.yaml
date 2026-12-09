@@ -49,7 +49,7 @@ shim:
 envoy:
   # Envoy, pinned by digest. The distroless variant: it is a proxy in somebody
   # else's pod and it has no business carrying a shell.
-  image: docker.io/envoyproxy/envoy@sha256:b50d40392a05c866c4fffb5efcd17caded11d970ed1abbab317614d33377d0d7
+  image: docker.io/envoyproxy/envoy@sha256:09ca6f2140a61ad8df11779a4a30d52b48433d444466328494f9188c9c35eded
 
 # Machines to run, keyed by machine name.
 #
