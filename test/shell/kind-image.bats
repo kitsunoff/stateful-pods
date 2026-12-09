@@ -37,15 +37,15 @@ kind() {
   return "$LOAD_STATUS"
 }
 
-rm() {
-  [[ $1 == -f && $2 == -- ]] || return 98
-  command rm "$@"
-}
+load_for_node() (
+  rm() {
+    [[ $1 == -f && $2 == -- ]] || return 98
+    command rm "$@"
+  }
 
-load_for_node() {
   source "$BATS_TEST_DIRNAME/../../hack/lib-kind-image.sh" || return
   TMPDIR="$ARCHIVE_DIR" load_pulled_kind_image test-cluster linux/arm64 registry:2
-}
+)
 
 @test "kind receives an archive for the node platform instead of a partial image index" {
   run load_for_node
