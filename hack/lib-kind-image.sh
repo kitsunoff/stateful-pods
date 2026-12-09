@@ -13,7 +13,7 @@ load_pulled_kind_image() (
   # one platform. kind imports all platforms in the archive, so exporting the
   # unfiltered index makes it look for blobs that were never downloaded.
   archive=$(mktemp "${TMPDIR:-/tmp}/stateful-pods-kind-image.XXXXXX") || return
-  trap 'rm --force -- "$archive"' EXIT
+  trap 'rm -f -- "$archive"' EXIT
   docker image save --platform "$platform" --output "$archive" "$image" || return
   kind load image-archive "$archive" --name "$cluster"
 )
