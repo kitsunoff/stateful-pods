@@ -39,6 +39,9 @@ set -o errexit
 set -o nounset
 set -o pipefail
 
+# shellcheck source=hack/lib-kind-image.sh
+source "$(dirname "${BASH_SOURCE[0]}")/lib-kind-image.sh"
+
 CLUSTER="${SECCOMP_CLUSTER:-stateful-pods-seccomp-test}"
 CONTEXT="kind-${CLUSTER}"
 NAMESPACE="${SECCOMP_NAMESPACE:-stateful-pods-seccomp-$(date +%s)}"
@@ -211,9 +214,11 @@ docker cp "$PROFILE_FILE" "$node:$KUBELET_SECCOMP_DIR/$PROFILE_PATH"
 check "the profile is on the node where the kubelet resolves it" \
   docker exec "$node" test -f "$KUBELET_SECCOMP_DIR/$PROFILE_PATH"
 
+node_platform="$(kubectl --context "$CONTEXT" get node "$node" \
+  --output 'jsonpath={.status.nodeInfo.operatingSystem}/{.status.nodeInfo.architecture}')"
 kind load docker-image "$SHIM_IMAGE" --name "$CLUSTER"
 kind load docker-image "$PROBE_IMAGE" --name "$CLUSTER"
-kind load docker-image "$REGISTRY_IMAGE" --name "$CLUSTER"
+load_pulled_kind_image "$CLUSTER" "$node_platform" "$REGISTRY_IMAGE"
 kubectl --context "$CONTEXT" create namespace "$NAMESPACE" --dry-run=client --output yaml \
   | kubectl --context "$CONTEXT" apply --filename - >/dev/null
 
