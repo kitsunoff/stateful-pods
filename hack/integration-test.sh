@@ -26,6 +26,9 @@ set -o errexit
 set -o nounset
 set -o pipefail
 
+# shellcheck source=hack/lib-kind-image.sh
+source "$(dirname "${BASH_SOURCE[0]}")/lib-kind-image.sh"
+
 CLUSTER="${CLUSTER:-stateful-pods-test}"
 CONTEXT="kind-${CLUSTER}"
 # A namespace per run, so that a volume seeded by an earlier run - from an
@@ -272,9 +275,11 @@ existing_clusters="$(kind get clusters 2>/dev/null || true)"
 if ! grep --quiet --line-regexp "$CLUSTER" <<< "$existing_clusters"; then
   kind create cluster --name "$CLUSTER" --wait 120s
 fi
+node_platform="$(kubectl --context "$CONTEXT" get nodes \
+  --output 'jsonpath={.items[0].status.nodeInfo.operatingSystem}/{.items[0].status.nodeInfo.architecture}')"
 kind load docker-image "$SHIM_IMAGE" --name "$CLUSTER"
-kind load docker-image "$REGISTRY_IMAGE" --name "$CLUSTER"
-kind load docker-image "$ENVOY_IMAGE" --name "$CLUSTER"
+load_pulled_kind_image "$CLUSTER" "$node_platform" "$REGISTRY_IMAGE"
+load_pulled_kind_image "$CLUSTER" "$node_platform" "$ENVOY_IMAGE"
 # The source image is loaded onto the node as well, for the upgrade assertion
 # alone: the previous chart revision runs an oci source as a container image, so
 # that release needs it where the kubelet looks. Every other release fetches it
