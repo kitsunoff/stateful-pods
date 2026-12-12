@@ -37,7 +37,7 @@
 # filesystem named in its own OCI labels, after the upstream's detached signature
 # over its published checksums verified against the key pinned at
 # images/presets/signing-key.asc.
-debian-trixie: ghcr.io/kitsunoff/stateful-pods-debian-cloud@sha256:a697a0a3b16614be273b294c6ca76debdc7e973ffbd57d5e8e8db5bce3eb58a1
+debian-trixie: ghcr.io/kitsunoff/stateful-pods-debian-cloud@sha256:9fe0cf4570eb7351d562fc05a000f5797554735c37fe5200f603018afbc2e32e
 ubuntu-noble: ghcr.io/kitsunoff/stateful-pods-ubuntu@sha256:68f7d620051da0eea934835b6adf3cefaea0500d50f130bdfce8c97eedc23554
 alpine-3.24: ghcr.io/kitsunoff/stateful-pods-alpine-cloud@sha256:c673e4ba539be2338cbea30615ada9cd0120a85f1ecf27206e2e214dd637bc6a
 void-current: ghcr.io/kitsunoff/stateful-pods-void@sha256:0449b25c1dcdf5d5b988bd7821e03e64ba6ff16241983fdccb57e11dc4a51999
